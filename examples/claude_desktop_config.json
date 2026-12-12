@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kaveri-erp-kce": {
+      "command": "kaveri-erp-mcp",
+      "env": {
+        "KAVERI_DSN": "postgresql://kaveri_app:kaveri_app_dev@localhost:5432/kaveri",
+        "KAVERI_API_KEY": "kaveri-dev-kce"
+      }
+    }
+  }
+}
