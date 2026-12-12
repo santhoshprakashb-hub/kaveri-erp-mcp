@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kaveri-erp-mcp"
+version = "0.1.0"
+description = "A tenant-isolated MCP server over a synthetic college ERP"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Santhosh B" }]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.3,<3",
+    "psycopg[binary]>=3.2",
+    "faker>=30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+kaveri-erp-mcp = "kaveri_mcp.server:main"
+kaveri-erp-seed = "kaveri_mcp.seed:main"
+
+[tool.setuptools]
+packages = ["kaveri_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

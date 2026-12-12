@@ -1,0 +1,31 @@
+# Postgres with the schema and security rules applied, then seeded.
+#   docker compose up -d        (the seed container exits once data is loaded)
+# The MCP server itself runs on your machine over stdio; see the README.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: kaveri
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d kaveri"]
+      interval: 2s
+      retries: 30
+
+  seed:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KAVERI_OWNER_DSN: postgresql://postgres:postgres@db:5432/kaveri
+    command: ["kaveri-erp-seed", "--students-per-college", "2000"]
+
+volumes:
+  pgdata:
